@@ -1,10 +1,8 @@
 # BUNBITE
 
-A 3D smash burger restaurant website: build your own burger, order, track it, and a restaurant panel.
+Live demo: https://bunbite.github.io/
 
-This is the finished demo, made with `npm run build:github` in the project. Orders, accounts and changes in the panel stay in the visitor's own browser, and no payment is taken.
+Smash burgers, built in layers: a 3D burger site made with Next.js, three.js and GSAP.
+These are the finished pages, made with `npm run build:github`. Do not edit them here.
 
-- Website: `index.html`
-- Restaurant panel (demo): `admin.html`
-
-Stacked by Jay Shukla & Claude.
+This is a demo: orders, accounts and the restaurant panel (/admin) stay in your own browser and no card is charged.

@@ -1,1 +1,0 @@
-import{c as s}from"./chunk-ODTZ3MD5.js";import{n as a}from"./chunk-72GWQKCZ.js";async function p(e,t=e.small?.scale||1){let n=new a,o=new a;n.add(o),o.scale.setScalar(t);let r=new s(o,{});return await r.set(e,{animate:!1}),r.apply(),{group:n,stack:r,food:o,tall:r.height*t,wide:2.75*t,loose:null}}export{p as a};

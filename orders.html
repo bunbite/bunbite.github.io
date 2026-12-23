@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My orders — BUNBITE</title>
+  <meta name="description" content="Your BUNBITE orders with live status: confirmed, preparing, out for delivery, delivered. Open any order to track it on the 3D map.">
+  <meta name="theme-color" content="#f4ecdd">
+  <meta property="og:title" content="My orders — BUNBITE">
+  <meta property="og:description" content="Your BUNBITE orders with live status: confirmed, preparing, out for delivery, delivered. Open any order to track it on the 3D map.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bowlby-one-sc-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- the saved Veg / Non-Veg choice, before anything is drawn: the page never shows the wrong food first -->
+  <script>
+    (function () { var d; try { d = localStorage.getItem('bb:diet'); if (!d) { d = (JSON.parse(localStorage.getItem('bb:build')) || {}).diet; if (d) localStorage.setItem('bb:diet', d); } } catch (e) {} document.documentElement.dataset.diet = d === 'veg' ? 'veg' : 'nonveg'; })();
+  </script>
+  <!-- a visitor without orders sees the empty plate from the first moment (assets/js/orders.js takes over) -->
+  <script>
+    try { if (!['bb:hasOrders', 'bb:orders', 'bb:token'].some(function (k) { return localStorage.getItem(k) || sessionStorage.getItem(k); })) document.documentElement.classList.add('no-orders'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/app.css?v=10">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="modulepreload" href="assets/js/dist/app.js?v=10">
+  <!-- a script that did not arrive (weak connection, busy server): load the page again, twice at most, then show it without animation -->
+  <script>
+    window.addEventListener('error', function (e) {
+      var s = e.target, n = 2; if (!s || s.tagName !== 'SCRIPT' || !/assets\/(vendor|js\/dist)\//.test(s.src) || window.__again) return;
+      window.__again = true; try { n = +sessionStorage.getItem('bb:again') || 0; sessionStorage.setItem('bb:again', n + 1); } catch (x) { n = 2; }
+      if (n < 2) setTimeout(function () { location.reload(); }, 300 + n * 900);
+      else { window.__loadDone = true; document.body.dataset.loading = 'false'; var l = document.getElementById('loader'); if (l) l.style.display = 'none'; }
+    }, true);
+  </script>
+  <!-- loader counter starts instantly, before any library has loaded -->
+  <script>
+    (function () {
+      var p = 0, el, bar; window.__fakeLoad = 0;
+      function step() {
+        el = el || document.querySelector('.js-load-num'); bar = bar || document.querySelector('.js-load-bar');
+        p += (88 - p) * 0.035; window.__fakeLoad = p;
+        var v = Math.max(p, window.__realLoad || 0);
+        if (el) el.textContent = String(Math.round(v)).padStart(3, '0');
+        if (bar) bar.style.transform = 'scaleX(' + v / 100 + ')';
+        if (!window.__loadDone) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"BUNBITE","servesCuisine":"Burgers","priceRange":"$$",
+   "description":"Smash burgers built in layers: toasted brioche, smoke sauce, dry-aged seared beef, aged cheddar, fresh produce.",
+   "openingHours":"Mo-Su 11:00-23:30","address":{"@type":"PostalAddress","streetAddress":"26 Layer Lane","addressLocality":"New York","addressRegion":"NY","postalCode":"10018","addressCountry":"US"}}
+  </script>
+</head>
+<body class="bg-paper font-sans text-ink overflow-x-hidden data-[loading=true]:overflow-hidden" data-loading="true">
+
+  <!-- ============ persistent shell (kept across Barba page changes) ============ -->
+  <div class="grain pointer-events-none fixed -inset-1/2 z-[95] opacity-[.06]" aria-hidden="true"></div>
+
+  <!-- first-load preloader: pure CSS animation, visible before any script runs -->
+  <div id="loader" class="fixed inset-0 z-[90] grid place-items-center bg-paper text-ink" aria-hidden="true">
+    <div class="loader-inner flex flex-col items-center gap-6">
+      <div class="flex flex-col items-center gap-[3px]"><i class="load-layer block h-[22px] w-[66px] rounded-t-[34px] rounded-b-[4px] bg-bun" style="--i:.48s"></i><i class="load-layer block h-[6px] w-[72px] rounded-[3px] bg-[#6aa33a]" style="--i:.36s"></i><i class="load-layer block h-[6px] w-[74px] -mb-1 rounded-[3px] bg-mustard" style="--i:.24s"></i><i class="load-layer block h-[12px] w-[70px] rounded-[6px] bg-[#5a2e1a]" style="--i:.12s"></i><i class="load-layer block h-[14px] w-[64px] rounded-b-[8px] rounded-t-[3px] bg-bun" style="--i:.0s"></i></div>
+      <span class="font-logo text-[clamp(40px,6.4vw,88px)] leading-none text-ketchup">BUNBITE</span>
+    </div>
+    <div class="loader-foot absolute inset-x-pad bottom-8 flex items-end justify-between font-mono text-xs tracking-[.14em] uppercase">
+      <span>Built in layers</span>
+      <span>Loading <span class="js-load-num">000</span>%</span>
+    </div>
+    <div class="absolute inset-x-0 bottom-0 h-1 bg-ink/10"><i class="js-load-bar block h-full w-full origin-left scale-x-0 bg-ketchup"></i></div>
+  </div>
+
+  <!-- page-transition curtain: two panels wipe up, then away -->
+  <div id="curtain" class="pointer-events-none fixed inset-0 z-[80]" aria-hidden="true">
+    <div class="curtain-a absolute inset-0 bg-ketchup [clip-path:inset(100%_0_0_0)]"></div>
+    <div class="curtain-b absolute inset-0 grid place-items-center bg-ink text-paper [clip-path:inset(100%_0_0_0)]">
+      <span class="curtain-word font-display text-[clamp(64px,12vw,200px)] leading-none uppercase">BUNBITE</span>
+    </div>
+  </div>
+
+  <header id="nav" data-scrolled="false"
+    class="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-pad py-5 text-(--nav-fg) transition-[background-color,color,box-shadow,padding] duration-700 ease-expo data-[scrolled=true]:bg-(--nav-bg)/90 data-[scrolled=true]:py-3 data-[scrolled=true]:shadow-[0_1px_0_rgba(0,0,0,.1)] data-[scrolled=true]:backdrop-blur-md max-[480px]:py-4">
+    <nav class="flex gap-[clamp(13px,1.45vw,26px)] font-sans text-[14px] font-medium tracking-[.05em] whitespace-nowrap uppercase max-xl:text-[13px] max-lg:hidden" aria-label="Primary">
+      <a href="index.html#craft" data-nav="craft" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100">Craft</a>
+      <a href="burgers.html" data-nav="burgers" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100">Burgers</a>
+      <a href="customize.html" data-nav="customize" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100 max-xl:hidden">Customize</a>
+      <a href="menu.html" data-nav="menu" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100">Menu</a>
+      <a href="combos.html" data-nav="combos" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100">Combos</a>
+      <a href="kids.html" data-nav="kids" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100">Kids</a>
+      <a href="play.html" data-nav="play" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100">Play &amp; Save</a>
+      <a href="contact.html" data-nav="contact" class="nav-link relative py-1 opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 aria-[current=true]:after:scale-x-100 max-[1420px]:hidden">Contact</a>
+    </nav>
+    <a href="index.html" class="absolute left-1/2 -translate-x-1/2 font-logo text-[calc(30px*var(--logo-fit,1))] leading-none text-ketchup transition-colors duration-500 in-data-[dark=true]:text-paper max-lg:static max-lg:translate-x-0 max-[480px]:text-[calc(24px*var(--logo-fit,1))]" aria-label="BUNBITE home">BUNBITE</a>
+    <div class="nav-right flex items-center gap-3">
+      <!-- the one Veg / Non-Veg switch of the whole site (assets/js/diet-view.js, state in assets/js/data/diet.js) -->
+      <div class="diet-switch" role="radiogroup" aria-label="Food preference">
+        <button type="button" role="radio" data-set-diet="veg" aria-checked="false" aria-label="Veg" title="Veg"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.2" y="1.2" width="17.6" height="17.6" rx="3" fill="#f4ecdd" stroke="#1d7a3c" stroke-width="2.2"/><circle cx="10" cy="10" r="4.4" fill="#1d7a3c"/></svg><span>Veg</span></button>
+        <button type="button" role="radio" data-set-diet="nonveg" aria-checked="true" aria-label="Non-Veg" title="Non-Veg"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.2" y="1.2" width="17.6" height="17.6" rx="3" fill="#f4ecdd" stroke="#a3271b" stroke-width="2.2"/><path d="M10 5.2l5 8.8H5z" fill="#a3271b"/></svg><span>Non-Veg</span></button>
+      </div>
+      <a href="login.html" data-nav="login" title="Your account" class="js-account nav-link inline-flex items-center gap-1.5 font-sans text-[14px] font-medium tracking-[.06em] uppercase max-lg:hidden"><svg class="ms size-[19px]" aria-hidden="true"><use href="#ms-person"/></svg><span class="js-account-name nav-word">Log in</span></a>
+      <a href="orders.html" data-nav="orders" title="Your orders" class="nav-link inline-flex items-center gap-1.5 font-sans text-[14px] font-medium tracking-[.06em] uppercase max-lg:hidden"><svg class="ms size-[19px]" aria-hidden="true"><use href="#ms-receipt_long"/></svg><span class="nav-word">Orders</span></a>
+      <button type="button" class="js-bag-open btn-red relative h-10 gap-2 px-5 text-[13px] whitespace-nowrap max-[480px]:h-10 max-[480px]:px-4 max-[480px]:text-[12px] in-data-[dark=true]:bg-paper in-data-[dark=true]:text-ink in-data-[dark=true]:shadow-none"><svg class="ms size-[18px] max-[360px]:hidden" aria-hidden="true"><use href="#ms-shopping_bag"/></svg><span class="js-bag-label">Order now</span><span class="js-bag-count grid h-5 min-w-5 place-items-center rounded-full bg-mustard px-1 text-[11px] text-ink" hidden>0</span></button>
+      <button id="menu-btn" class="group relative hidden size-10 max-lg:block" aria-label="Open menu" aria-expanded="false">
+        <i class="absolute inset-x-2 top-4 h-[2px] bg-current transition-transform duration-500 ease-expo group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45"></i>
+        <i class="absolute inset-x-2 top-[23px] h-[2px] bg-current transition-transform duration-500 ease-expo group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" data-open="false" inert
+    class="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-ketchup px-pad pt-[84px] pb-[max(22px,env(safe-area-inset-bottom))] text-paper transition-[clip-path] duration-700 ease-expo [clip-path:inset(0_0_100%_0)] data-[open=true]:[clip-path:inset(0_0_0_0)]">
+    <nav class="grid font-display text-[clamp(30px,5.6svh,60px)] leading-none uppercase" aria-label="Pages">
+      <a href="menu.html" class="flex items-center gap-4 border-b-2 border-paper/15 py-[clamp(9px,1.55svh,18px)]"><svg class="ms size-[.72em] text-mustard" aria-hidden="true"><use href="#ms-restaurant"/></svg>Menu</a><a href="burgers.html" class="flex items-center gap-4 border-b-2 border-paper/15 py-[clamp(9px,1.55svh,18px)]"><svg class="ms size-[.72em] text-mustard" aria-hidden="true"><use href="#ms-lunch_dining"/></svg>Burgers</a><a href="customize.html" class="flex items-center gap-4 border-b-2 border-paper/15 py-[clamp(9px,1.55svh,18px)]"><svg class="ms size-[.72em] text-mustard" aria-hidden="true"><use href="#ms-tune"/></svg>Customize</a><a href="combos.html" class="flex items-center gap-4 border-b-2 border-paper/15 py-[clamp(9px,1.55svh,18px)]"><svg class="ms size-[.72em] text-mustard" aria-hidden="true"><use href="#ms-takeout_dining"/></svg>Combos</a><a href="kids.html" class="flex items-center gap-4 border-b-2 border-paper/15 py-[clamp(9px,1.55svh,18px)]"><svg class="ms size-[.72em] text-mustard" aria-hidden="true"><use href="#ms-toys"/></svg>Kids</a><a href="play.html" class="flex items-center gap-4 border-b-2 border-paper/15 py-[clamp(9px,1.55svh,18px)]"><svg class="ms size-[.72em] text-mustard" aria-hidden="true"><use href="#ms-sports_esports"/></svg>Play &amp; Save</a>
+    </nav>
+    <div class="mt-5 grid grid-cols-2 gap-2 font-sans text-[15px] font-semibold tracking-[.03em] uppercase">
+      <a href="orders.html" class="flex h-12 items-center gap-2.5 rounded-2xl bg-paper/12 px-4"><svg class="ms size-5" aria-hidden="true"><use href="#ms-receipt_long"/></svg>My orders</a><a href="login.html" class="js-account flex h-12 items-center gap-2.5 rounded-2xl bg-paper/12 px-4"><svg class="ms size-5" aria-hidden="true"><use href="#ms-person"/></svg><span class="js-account-name truncate">Log in</span></a><a href="contact.html" class="flex h-12 items-center gap-2.5 rounded-2xl bg-paper/12 px-4"><svg class="ms size-5" aria-hidden="true"><use href="#ms-location_on"/></svg>Contact</a><a href="index.html#craft" class="flex h-12 items-center gap-2.5 rounded-2xl bg-paper/12 px-4"><svg class="ms size-5" aria-hidden="true"><use href="#ms-layers"/></svg>Our craft</a>
+    </div>
+    <a href="menu.html" data-order="classic" class="btn mt-3 h-14 shrink-0 justify-center bg-paper text-[16px] text-ink"><svg class="ms size-[22px]" aria-hidden="true"><use href="#ms-shopping_bag"/></svg>Order now</a>
+  </div>
+
+  <canvas class="webgl pointer-events-none fixed inset-0 z-[2] size-full" aria-hidden="true"></canvas>
+
+  <!-- the bag: slides in from the right; any data-order button adds to it -->
+  <div id="bag" class="fixed inset-0 z-[72] hidden" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+    <div class="bag-backdrop absolute inset-0 bg-ink/55 backdrop-blur-[3px]"></div>
+    <aside class="bag-panel absolute top-0 right-0 bottom-0 flex w-[min(470px,100vw)] flex-col bg-paper text-ink shadow-[-30px_0_70px_-30px_rgba(0,0,0,.5)]">
+      <header class="js-in flex items-center justify-between border-b-2 border-ink/10 px-6 py-5">
+        <div class="flex min-w-0 items-center gap-3"><button type="button" class="js-bag-back grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink/15 hover:border-ink" aria-label="Back to your bag" hidden><svg class="ms size-[21px]" aria-hidden="true"><use href="#ms-arrow_back"/></svg></button><div class="min-w-0"><h2 id="bag-title" class="font-display text-[44px] leading-[.85] uppercase">Your bag</h2><span class="js-bag-n block truncate font-sans text-[14px] font-medium text-ink/70">Empty</span></div></div>
+        <button type="button" class="js-bag-close grid size-11 place-items-center rounded-full bg-ink text-paper transition-transform duration-300 hover:rotate-90" aria-label="Close bag"><svg class="ms size-[21px]" aria-hidden="true"><use href="#ms-close"/></svg></button>
+      </header>
+      <div class="js-bag-scroll flex-1 overflow-y-auto overscroll-contain px-6 pb-6 max-[400px]:px-4" data-lenis-prevent>
+        <ul class="js-bag-lines js-in" hidden></ul>
+        <div class="js-bag-empty js-in py-8">
+          <p class="font-display text-[38px] leading-[.9] uppercase">Nothing stacked yet<span class="dot">.</span></p>
+          <p class="mt-2 font-sans text-[15px] text-ink/70">Pick a burger — every one is made to order in 12 minutes.</p>
+          <ul class="mt-5 grid gap-2"><li data-for-diet="nonveg" data-item="classic"><button type="button" data-add="classic" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="classic" class="font-display text-[26px] leading-none uppercase">BUNBITE Classic</span><span class="font-sans text-[15px] font-semibold"><span data-price="classic">$11.99</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li><li data-for-diet="nonveg" data-item="double"><button type="button" data-add="double" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="double" class="font-display text-[26px] leading-none uppercase">Double Smash</span><span class="font-sans text-[15px] font-semibold"><span data-price="double">$13.99</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li><li data-for-diet="nonveg" data-item="fire"><button type="button" data-add="fire" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="fire" class="font-display text-[26px] leading-none uppercase">Smoke &amp; Fire</span><span class="font-sans text-[15px] font-semibold"><span data-price="fire">$13.49</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li><li data-item="garden"><button type="button" data-add="garden" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="garden" class="font-display text-[26px] leading-none uppercase">Garden Stack</span><span class="font-sans text-[15px] font-semibold"><span data-price="garden">$10.99</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li><li data-for-diet="veg" data-item="paneer"><button type="button" data-add="paneer" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="paneer" class="font-display text-[26px] leading-none uppercase">Tandoori Stack</span><span class="font-sans text-[15px] font-semibold"><span data-price="paneer">$11.49</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li><li data-for-diet="veg" data-item="aloo"><button type="button" data-add="aloo" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="aloo" class="font-display text-[26px] leading-none uppercase">Bombay Crunch</span><span class="font-sans text-[15px] font-semibold"><span data-price="aloo">$9.99</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li><li data-for-diet="veg" data-item="forest"><button type="button" data-add="forest" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="forest" class="font-display text-[26px] leading-none uppercase">Forest Melt</span><span class="font-sans text-[15px] font-semibold"><span data-price="forest">$12.99</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li><li data-for-diet="nonveg" data-item="little"><button type="button" data-add="little" class="flex w-full items-center justify-between rounded-2xl border-2 border-ink/12 px-4 py-3 text-left transition-colors hover:border-ink hover:bg-ink/[.04]"><span data-name="little" class="font-display text-[26px] leading-none uppercase">Little Stack</span><span class="font-sans text-[15px] font-semibold"><span data-price="little">$6.99</span> <span class="ml-2 inline-grid size-7 place-items-center rounded-full bg-ketchup text-paper"><svg class="ms size-5" aria-hidden="true"><use href="#ms-add"/></svg></span></span></button></li></ul>
+        </div>
+        <div class="js-bag-more" hidden></div>
+        <!-- delivery, pickup or dine-in, notes, allergies, coupon, tip and the bill: assets/js/bag.js -->
+        <div class="js-co" hidden></div>
+      </div>
+      <footer class="js-in border-t-2 border-ink/10 px-6 py-5">
+        <p class="js-bag-err mb-2 font-sans text-[14px] font-semibold text-ketchup empty:hidden" aria-live="polite"></p>
+        <div class="js-bag-checkout grid gap-2" hidden><button type="button" class="js-checkout btn-red h-14 w-full justify-center text-[16px]"><span>Checkout</span> <svg class="ms" aria-hidden="true"><use href="#ms-arrow_forward"/></svg></button><button type="button" class="js-place btn-red h-14 w-full justify-center text-[16px] disabled:opacity-70"><span>Place order</span></button></div>
+        <a href="orders.html" class="mt-3 block text-center font-sans text-[14px] font-semibold underline decoration-2 underline-offset-4 hover:text-ketchup">My orders</a>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- order popup: a receipt printer prints the receipt -->
+  <div id="order" class="fixed inset-0 z-[75] hidden" role="dialog" aria-modal="true" aria-label="Your order receipt">
+    <div class="order-backdrop absolute inset-0 bg-ink/70 backdrop-blur-[6px]"></div>
+    <div class="order-scroll absolute inset-0 overflow-y-auto overscroll-contain" data-lenis-prevent>
+      <div class="flex min-h-full flex-col items-center px-4 pt-[clamp(14px,3.5vh,40px)] pb-6">
+        <button class="order-close fixed top-5 right-5 z-10 grid size-11 place-items-center rounded-full bg-paper text-ink transition-transform duration-300 hover:rotate-90" aria-label="Close receipt">
+          <svg class="ms size-[24px]" aria-hidden="true"><use href="#ms-close"/></svg>
+        </button>
+        <!-- printer + paper scale together so the whole bill fits the screen -->
+        <div class="printer-stage flex origin-top flex-col items-center">
+        <div class="printer relative z-[2] w-[min(460px,94vw)]">
+          <div class="relative h-[54px] rounded-t-[18px] rounded-b-[6px] bg-[linear-gradient(180deg,#3a3633,#1b1917_60%,#121110)] shadow-[0_18px_40px_-12px_rgba(0,0,0,.8),inset_0_1px_0_rgba(255,255,255,.18)]">
+            <span class="absolute top-1/2 left-5 -translate-y-1/2 font-logo text-[13px] tracking-[.1em] text-white/35">BUNBITE · POS</span>
+            <span class="printer-led absolute top-1/2 right-6 size-2 -translate-y-1/2 rounded-full bg-[#38e07a] shadow-[0_0_10px_#38e07a]"></span>
+            <span class="absolute top-1/2 right-11 h-[3px] w-10 -translate-y-1/2 rounded-full bg-black/60"></span>
+          </div>
+          <div class="relative mx-auto -mt-[6px] h-[14px] w-[calc(100%-26px)] rounded-full bg-[#0b0a09] shadow-[inset_0_3px_6px_rgba(0,0,0,.9),0_1px_0_rgba(255,255,255,.12)]"></div>
+        </div>
+        <!-- paper comes out of the slot -->
+        <div class="paper-mask relative z-[1] -mt-[8px] w-[calc(min(460px,94vw)-44px)] overflow-hidden pb-6">
+          <div class="receipt-swing origin-top">
+            <div class="receipt zigzag relative bg-receipt px-[clamp(18px,5vw,30px)] pt-7 pb-9 font-mono text-[12.5px] leading-[1.55] text-[#2b2724] shadow-[0_24px_50px_-20px_rgba(0,0,0,.6)]">
+              <div class="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/15 to-transparent"></div>
+              <div class="receipt-body"></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <p class="js-reward-hint mt-1 mb-2 w-full max-w-[440px] rounded-2xl bg-mustard px-4 py-2.5 text-center font-sans text-[15px] leading-snug text-ink" hidden></p>
+        <div class="order-actions mt-2 flex flex-wrap justify-center gap-3 opacity-0">
+          <a href="track.html" class="order-track btn bg-mustard text-ink hover:bg-paper">Track order <svg class="ms" aria-hidden="true"><use href="#ms-arrow_forward"/></svg></a>
+          <a href="orders.html" class="order-list btn bg-paper text-ink hover:bg-ketchup hover:text-paper">My orders</a>
+          <button class="order-done btn border-2 border-paper/60 text-paper hover:bg-paper hover:text-ink">Done</button>
+          <a href="menu.html" class="order-more hidden">Order more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="orders">
+    <section class="orders-hero relative min-h-svh overflow-hidden bg-paper px-pad pt-[clamp(110px,16vh,160px)] pb-[clamp(60px,10vh,110px)] max-sm:pt-[100px] max-sm:pb-12 text-ink" data-bg="#f4ecdd" data-theme="light">
+      <span class="ghost-word [--gc:#141110] stack:hidden" aria-hidden="true">Orders</span>
+      <div class="relative z-[3] flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p data-edit="orders.1" data-split="line" class="eyebrow">Your orders · live status</p>
+          <h1 data-edit="orders.2" data-split="head" class="t-hero">My <span class="whitespace-nowrap">orders<span class="dot">.</span></span></h1>
+        </div>
+        <div data-reveal class="flex flex-wrap items-center gap-3 pb-3">
+          <span class="js-summary empty:hidden font-mono text-[12px] tracking-[.12em] uppercase opacity-70"></span>
+          <a href="menu.html" class="pill btn-red">Order something new <svg class="ms" aria-hidden="true"><use href="#ms-arrow_forward"/></svg></a>
+        </div>
+      </div>
+
+      <!-- filled in by assets/js/orders.js from the saved orders -->
+      <div class="js-rewards relative z-[3] mt-10 empty:hidden"><div class="first-look"><h2 class="mb-4 font-display text-[clamp(34px,3.4vw,48px)] leading-[.9] uppercase">Rewards</h2><div class="grid grid-cols-2 gap-4 max-md:grid-cols-1"><div class="flex items-center gap-4 rounded-[24px] border-2 border-dashed border-ink/25 px-5 py-4 font-sans text-[16px] leading-snug"><svg class="ms size-9 text-ketchup" aria-hidden="true"><use href="#ms-redeem"/></svg><span><b class="font-semibold">15% off your next order.</b> You get the coupon as soon as your first order has arrived.</span></div></div></div></div>
+      <div class="js-order-tabs relative z-[3] mt-12 flex gap-2" role="tablist" aria-label="Which orders" hidden><button type="button" role="tab" data-tab="now" class="tab">In progress <span></span></button><button type="button" role="tab" data-tab="past" class="tab">Past orders <span></span></button></div>
+      <ol class="js-orders relative z-[3] mt-5 grid gap-4"></ol>
+
+      <div class="js-orders-empty relative z-[3] mt-12 hidden flex-col items-center rounded-[32px] border-2 border-dashed border-ink/20 px-6 py-16 text-center">
+        <svg viewBox="0 0 200 120" class="w-[min(260px,70vw)]" aria-hidden="true"><ellipse cx="100" cy="86" rx="92" ry="26" fill="#eadfcb"/><ellipse cx="100" cy="80" rx="74" ry="18" fill="#f9f4ea" stroke="#141110" stroke-opacity=".12" stroke-width="2"/><g fill="#c77a35"><circle cx="76" cy="78" r="2.4"/><circle cx="86" cy="83" r="1.6"/><circle cx="118" cy="76" r="2"/><circle cx="128" cy="82" r="1.4"/></g><g fill="none" stroke="#141110" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"><path d="M86 52c-6-8 6-12 0-20s6-12 0-20"/><path d="M102 50c-6-8 6-12 0-20s6-12 0-20"/><path d="M118 52c-6-8 6-12 0-20s6-12 0-20"/></g></svg>
+        <h2 class="mt-6 font-display text-[clamp(44px,5vw,72px)] leading-[.9] uppercase">Nothing on the plate yet<span class="dot">.</span></h2>
+        <p class="mt-3 max-w-[40ch] font-sans text-[17px] leading-snug text-ink/70">Your orders will show up here with their live status — from the kitchen to your door.</p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3"><a href="menu.html" class="pill btn-red">Browse the menu <svg class="ms" aria-hidden="true"><use href="#ms-arrow_forward"/></svg></a><a href="play.html" class="pill btn-line">Win a discount first</a></div>
+      </div>
+    </section>
+
+    <div class="ticker relative z-[3] overflow-hidden bg-ink text-paper py-4 " aria-hidden="true">
+      <div class="ticker-track flex w-max font-display text-[clamp(30px,3.4vw,52px)] leading-none uppercase"><span class="flex items-center gap-8 px-4"><span>Made to order</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span><span class="flex items-center gap-8 px-4"><span>Live tracking</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span><span class="flex items-center gap-8 px-4"><span>Hot to your door</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span><span class="flex items-center gap-8 px-4"><span>Come hungry</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span><span class="flex items-center gap-8 px-4"><span>Made to order</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span><span class="flex items-center gap-8 px-4"><span>Live tracking</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span><span class="flex items-center gap-8 px-4"><span>Hot to your door</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span><span class="flex items-center gap-8 px-4"><span>Come hungry</span><svg class="ms size-[.8em] text-mustard" aria-hidden="true"><use href="#ms-star-fill"/></svg></span></div>
+    </div>
+    <footer id="footer" class="relative z-[3] overflow-hidden bg-ketchup px-pad pt-24 pb-10 text-paper" data-bg="#c8231b" data-theme="dark">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <h2 data-edit="footer.1" data-split="head" class="t-sec max-w-[12ch] text-paper">Come <span class="whitespace-nowrap">hungry<span class="text-mustard">.</span></span></h2>
+        <div data-reveal><a href="menu.html" data-order="classic" class="btn bg-paper text-ink hover:bg-ink hover:text-paper">Order now <svg class="ms" aria-hidden="true"><use href="#ms-arrow_forward"/></svg></a></div>
+      </div>
+      <div class="mt-16 grid grid-cols-3 gap-8 border-t-2 border-paper/25 pt-8 font-sans max-md:grid-cols-1">
+        <div><h3 data-edit="footer.2" data-split="line" class="mb-3 font-mono text-xs tracking-[.16em] uppercase">Visit</h3><p data-edit="footer.3" data-split="body" class="text-lg leading-snug">Open daily from 11:00<br>26 Layer Lane, New York</p><a href="contact.html" class="mt-2 inline-block text-lg hover:text-mustard">Find us on the map <svg class="ms" aria-hidden="true"><use href="#ms-arrow_forward"/></svg></a></div>
+        <div><h3 data-edit="footer.4" data-split="line" class="mb-3 font-mono text-xs tracking-[.16em] uppercase">Order</h3><p class="text-lg leading-snug"><a href="menu.html" class="hover:text-mustard">Menu &amp; delivery</a><br><a href="customize.html" class="hover:text-mustard">Build your own</a><br><a href="combos.html" class="hover:text-mustard">Combos</a><br><a href="kids.html" class="hover:text-mustard">Kids’ box</a><br><a href="track.html" class="hover:text-mustard">Track your order</a><br><a href="play.html" class="hover:text-mustard">Play &amp; save</a></p></div>
+        <div><h3 data-edit="footer.5" data-split="line" class="mb-3 font-mono text-xs tracking-[.16em] uppercase">Say hello</h3><p class="text-lg leading-snug"><a href="mailto:hello@bunbite.example" class="hover:text-mustard">hello@bunbite.example</a><br><a href="contact.html#write" class="hover:text-mustard">Send us a message</a><br><a href="login.html" class="hover:text-mustard">Your account</a></p></div>
+      </div>
+      <div data-split="head" class="mt-14 font-logo text-[calc(clamp(56px,15.5vw,300px)*var(--logo-fit,1))] leading-[.8] text-paper">BUNBITE</div>
+      <div class="mt-8 flex items-end justify-between gap-x-6 gap-y-7 font-mono text-xs tracking-[.12em] uppercase max-md:flex-wrap">
+        <span>© 2026 BUNBITE</span>
+        <p class="js-credit flex items-center gap-3 max-md:order-first max-md:w-full">
+          <svg viewBox="0 0 48 58" width="38" height="46" class="shrink-0 overflow-visible" aria-hidden="true" font-family="Oswald, sans-serif" font-weight="700" font-size="11" text-anchor="middle">
+            <g data-layer="top"><path d="M3 17C3 7 12 1 24 1s21 6 21 16c0 1.6-1 2.5-2.6 2.5H5.600C4 19.5 3 18.6 3 17z" class="fill-bun"/><path d="M14 9.500l2.4-1.400M23 6h2.600M32.5 8l2.3 1.500M19 13.200l2.4-.8M28.5 12.500l2.4.8" class="stroke-paper" stroke-width="1.7" stroke-linecap="round" fill="none"/></g>
+            <g data-layer="js"><rect x="1" y="21" width="46" height="13" rx="4.5" class="fill-mustard"/><text x="24.5" y="31.6" letter-spacing="1" class="fill-ink">JS</text></g>
+            <g data-layer="c"><rect x="2.5" y="35.5" width="43" height="13" rx="4.5" class="fill-pickle"/><text x="24" y="46.1" class="fill-paper">C</text></g>
+            <g data-layer="bottom"><path d="M4 50h40v1.500c0 3.6-2.6 5.5-6.5 5.500h-27C6.6 57 4 55.1 4 51.500z" class="fill-bun"/></g>
+          </svg>
+          <span class="leading-[1.6]">Stacked by<br><b data-maker="js" class="inline-block font-bold">Jay Shukla</b> &amp; <b data-maker="c" class="inline-block font-bold">Claude</b></span>
+        </p>
+        <span>Built in layers</span>
+      </div>
+    </footer>
+  </main>
+  </div>
+
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/DrawSVGPlugin.min.js" defer></script>
+  <script src="assets/vendor/barba.umd.js" defer></script>
+  <script type="module" src="assets/js/dist/app.js?v=10"></script>
+</body>
+</html>

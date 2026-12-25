@@ -1,0 +1,522 @@
+{
+ "texts": [
+  {
+   "key": "home.1",
+   "page": "Home",
+   "kind": "Small line",
+   "text": "Smash burgers · Est. 2026 · New York"
+  },
+  {
+   "key": "home.2",
+   "page": "Home",
+   "kind": "Headline",
+   "text": "Built in\nlayers."
+  },
+  {
+   "key": "home.3",
+   "page": "Home",
+   "kind": "Text",
+   "text": "Every BUNBITE burger starts with one toasted brioche base — and earns every layer after it."
+  },
+  {
+   "key": "home.4",
+   "page": "Home",
+   "kind": "Small line",
+   "text": "Layer 02 · The spread"
+  },
+  {
+   "key": "home.5",
+   "page": "Home",
+   "kind": "Headline",
+   "text": "Sauced to start."
+  },
+  {
+   "key": "home.6",
+   "page": "Home",
+   "kind": "Text",
+   "text": "Our house smoke sauce — charred tomato, pickle brine, smoked paprika — goes on first, so every bite starts bold."
+  },
+  {
+   "key": "home.7",
+   "page": "Home",
+   "kind": "Small line",
+   "text": "Layer 03 · The sear"
+  },
+  {
+   "key": "home.8",
+   "page": "Home",
+   "kind": "Headline",
+   "text": "Seared\nwith fire."
+  },
+  {
+   "key": "home.9",
+   "page": "Home",
+   "kind": "Text",
+   "text": "180 g of 28-day dry-aged chuck, smashed on a 260°C plancha for a deep crust — then aged cheddar melted right over the edge."
+  },
+  {
+   "key": "home.10",
+   "page": "Home",
+   "kind": "Small line",
+   "text": "Layer 04 · Crisp & cold"
+  },
+  {
+   "key": "home.11",
+   "page": "Home",
+   "kind": "Headline",
+   "text": "Fresh by\ndesign."
+  },
+  {
+   "key": "home.12",
+   "page": "Home",
+   "kind": "Text",
+   "text": "Butterhead lettuce, vine tomato and red onion — sliced to order and stacked cold against the heat."
+  },
+  {
+   "key": "home.13",
+   "page": "Home",
+   "kind": "Small line",
+   "text": "Layer 05 · The crown"
+  },
+  {
+   "key": "home.14",
+   "page": "Home",
+   "kind": "Headline",
+   "text": "Stacked\nto finish."
+  },
+  {
+   "key": "home.15",
+   "page": "Home",
+   "kind": "Text",
+   "text": "A golden sesame crown, brushed with butter and toasted face-down — the lid that holds it all together."
+  },
+  {
+   "key": "home.16",
+   "page": "Home",
+   "kind": "Small line",
+   "text": "Layer 06 · The bite"
+  },
+  {
+   "key": "home.17",
+   "page": "Home",
+   "kind": "Headline",
+   "text": "Built to bite."
+  },
+  {
+   "key": "footer.1",
+   "page": "Footer",
+   "kind": "Headline",
+   "text": "Come hungry."
+  },
+  {
+   "key": "footer.2",
+   "page": "Footer",
+   "kind": "Headline",
+   "text": "Visit"
+  },
+  {
+   "key": "footer.3",
+   "page": "Footer",
+   "kind": "Text",
+   "text": "Open daily from 11:00\n26 Layer Lane, New York"
+  },
+  {
+   "key": "footer.4",
+   "page": "Footer",
+   "kind": "Headline",
+   "text": "Order"
+  },
+  {
+   "key": "footer.5",
+   "page": "Footer",
+   "kind": "Headline",
+   "text": "Say hello"
+  },
+  {
+   "key": "menu.1",
+   "page": "Menu",
+   "kind": "Small line",
+   "text": "Made to order · 12 min"
+  },
+  {
+   "key": "menu.2",
+   "page": "Menu",
+   "kind": "Headline",
+   "text": "The menu."
+  },
+  {
+   "key": "menu.3",
+   "page": "Menu",
+   "kind": "Text",
+   "text": "Eight burgers built one layer at a time, hot fries, cold drinks and good things on the side. All made the moment you order."
+  },
+  {
+   "key": "menu.20",
+   "page": "Menu",
+   "kind": "Small line",
+   "text": "See how it's built"
+  },
+  {
+   "key": "menu.21",
+   "page": "Menu",
+   "kind": "Headline",
+   "text": "Layer by\nlayer."
+  },
+  {
+   "key": "menu.22",
+   "page": "Menu",
+   "kind": "Text",
+   "text": "Every ticket is built from the bottom up, one ingredient at a time. This is yours, going up on the pass."
+  },
+  {
+   "key": "menu.23",
+   "page": "Menu",
+   "kind": "Small line",
+   "text": "Hand-cut · salted hot"
+  },
+  {
+   "key": "menu.24",
+   "page": "Menu",
+   "kind": "Headline",
+   "text": "Fries,\nthree ways."
+  },
+  {
+   "key": "menu.25",
+   "page": "Menu",
+   "kind": "Text",
+   "text": "One stripe is small, two is medium, three is large. The layers on the box count for you."
+  },
+  {
+   "key": "menu.26",
+   "page": "Menu",
+   "kind": "Small line",
+   "text": "Paper cup · fibre lid · paper straw"
+  },
+  {
+   "key": "menu.27",
+   "page": "Menu",
+   "kind": "Headline",
+   "text": "Cold and\nloud."
+  },
+  {
+   "key": "menu.29",
+   "page": "Menu",
+   "kind": "Small line",
+   "text": "Crunch, on the side"
+  },
+  {
+   "key": "menu.30",
+   "page": "Menu",
+   "kind": "Headline",
+   "text": "Good on the side."
+  },
+  {
+   "key": "menu.31",
+   "page": "Menu",
+   "kind": "Text",
+   "text": "Six ways to share, or not. Every size comes with its dip."
+  },
+  {
+   "key": "menu.32",
+   "page": "Menu",
+   "kind": "Small line",
+   "text": "Burger + fries + drink + side"
+  },
+  {
+   "key": "menu.33",
+   "page": "Menu",
+   "kind": "Headline",
+   "text": "Make it\na tray."
+  },
+  {
+   "key": "menu.34",
+   "page": "Menu",
+   "kind": "Small line",
+   "text": "For small humans"
+  },
+  {
+   "key": "menu.35",
+   "page": "Menu",
+   "kind": "Headline",
+   "text": "Feed\nBitey."
+  },
+  {
+   "key": "burgers.4",
+   "page": "Burgers",
+   "kind": "Small line",
+   "text": "Every burger, both sides"
+  },
+  {
+   "key": "burgers.5",
+   "page": "Burgers",
+   "kind": "Headline",
+   "text": "Pick your side."
+  },
+  {
+   "key": "customize.2",
+   "page": "Customize",
+   "kind": "Headline",
+   "text": "Make it yours."
+  },
+  {
+   "key": "customize.3",
+   "page": "Customize",
+   "kind": "Headline",
+   "text": "What’s in it."
+  },
+  {
+   "key": "customize.4",
+   "page": "Customize",
+   "kind": "Text",
+   "text": "Tell us what you can’t eat and we check this burger for you. The kitchen sees it with your order."
+  },
+  {
+   "key": "combos.1",
+   "page": "Combos",
+   "kind": "Small line",
+   "text": "Stack trays · everything in one box"
+  },
+  {
+   "key": "combos.2",
+   "page": "Combos",
+   "kind": "Headline",
+   "text": "Make ita meal."
+  },
+  {
+   "key": "combos.3",
+   "page": "Combos",
+   "kind": "Text",
+   "text": "Burger, fries, drink and a side, each in its own place. Pick a tray and watch it being packed."
+  },
+  {
+   "key": "combos.4",
+   "page": "Combos",
+   "kind": "Small line",
+   "text": "The packaging"
+  },
+  {
+   "key": "combos.5",
+   "page": "Combos",
+   "kind": "Headline",
+   "text": "One family."
+  },
+  {
+   "key": "combos.6",
+   "page": "Combos",
+   "kind": "Text",
+   "text": "Matte card, one print. The stripes are the layers of a burger: bun, cheese, greens."
+  },
+  {
+   "key": "kids.1",
+   "page": "Kids",
+   "kind": "Small line",
+   "text": "The kids’ box · for small humans"
+  },
+  {
+   "key": "kids.2",
+   "page": "Kids",
+   "kind": "Headline",
+   "text": "MeetBitey."
+  },
+  {
+   "key": "kids.3",
+   "page": "Kids",
+   "kind": "Text",
+   "text": "A lunch box with a big mouth. Inside: a little burger, small fries, a small drink and one toy to keep."
+  },
+  {
+   "key": "kids.4",
+   "page": "Kids",
+   "kind": "Small line",
+   "text": "Six to collect"
+  },
+  {
+   "key": "kids.5",
+   "page": "Kids",
+   "kind": "Headline",
+   "text": "The crew."
+  },
+  {
+   "key": "kids.6",
+   "page": "Kids",
+   "kind": "Text",
+   "text": "Three creatures, one knight, one very fast bun and one secret. Drag to turn them, tap to make them jump."
+  },
+  {
+   "key": "play.1",
+   "page": "Play & Save",
+   "kind": "Small line",
+   "text": "Play & save · 30 seconds"
+  },
+  {
+   "key": "play.2",
+   "page": "Play & Save",
+   "kind": "Headline",
+   "text": "Catch the coins."
+  },
+  {
+   "key": "play.3",
+   "page": "Play & Save",
+   "kind": "Text",
+   "text": "Slide the box, catch the coins, dodge the burnt patties. More points, bigger discount on your next order."
+  },
+  {
+   "key": "play.4",
+   "page": "Play & Save",
+   "kind": "Small line",
+   "text": "How it works"
+  },
+  {
+   "key": "play.5",
+   "page": "Play & Save",
+   "kind": "Headline",
+   "text": "Play now, save later."
+  },
+  {
+   "key": "play.6",
+   "page": "Play & Save",
+   "kind": "Headline",
+   "text": "Play for 30 seconds"
+  },
+  {
+   "key": "play.7",
+   "page": "Play & Save",
+   "kind": "Text",
+   "text": "Slide the BUNBITE box to catch the coins — gold, big gold and the rare ruby. Burnt patties cost you three points."
+  },
+  {
+   "key": "play.8",
+   "page": "Play & Save",
+   "kind": "Headline",
+   "text": "Open the box"
+  },
+  {
+   "key": "play.9",
+   "page": "Play & Save",
+   "kind": "Text",
+   "text": "When time is up the box seals, shakes — and your code rises out of it: 5% for playing, up to 20% off for 30 points or more."
+  },
+  {
+   "key": "play.10",
+   "page": "Play & Save",
+   "kind": "Headline",
+   "text": "Use it next time"
+  },
+  {
+   "key": "play.11",
+   "page": "Play & Save",
+   "kind": "Text",
+   "text": "Enter the code at checkout on your next order. It stays valid for 7 days."
+  },
+  {
+   "key": "contact.1",
+   "page": "Contact",
+   "kind": "Small line",
+   "text": "Visit · Call · Write"
+  },
+  {
+   "key": "contact.2",
+   "page": "Contact",
+   "kind": "Headline",
+   "text": "Come say hi."
+  },
+  {
+   "key": "contact.3",
+   "page": "Contact",
+   "kind": "Small line",
+   "text": "Write to us"
+  },
+  {
+   "key": "contact.4",
+   "page": "Contact",
+   "kind": "Headline",
+   "text": "Say it fresh."
+  },
+  {
+   "key": "contact.5",
+   "page": "Contact",
+   "kind": "Text",
+   "text": "Catering for the office, feedback on your last burger, or a job on the line — a real person reads every message and replies within a day."
+  },
+  {
+   "key": "orders.1",
+   "page": "My orders",
+   "kind": "Small line",
+   "text": "Your orders · live status"
+  },
+  {
+   "key": "orders.2",
+   "page": "My orders",
+   "kind": "Headline",
+   "text": "My orders."
+  },
+  {
+   "key": "login.1",
+   "page": "Log in",
+   "kind": "Small line",
+   "text": "Members · Log in"
+  },
+  {
+   "key": "login.2",
+   "page": "Log in",
+   "kind": "Headline",
+   "text": "Welcome back."
+  },
+  {
+   "key": "login.3",
+   "page": "Log in",
+   "kind": "Text",
+   "text": "Your saved orders, rewards and codes are right where you left them."
+  },
+  {
+   "key": "signup.1",
+   "page": "Sign up",
+   "kind": "Small line",
+   "text": "Members · Sign up"
+  },
+  {
+   "key": "signup.2",
+   "page": "Sign up",
+   "kind": "Headline",
+   "text": "Join the stack."
+  },
+  {
+   "key": "signup.3",
+   "page": "Sign up",
+   "kind": "Text",
+   "text": "Every field you fill adds a layer. Finish the form, finish the burger."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "menu.pass",
+   "page": "Menu",
+   "name": "Layer by layer (the live kitchen)"
+  },
+  {
+   "id": "burgers.all",
+   "page": "Burgers",
+   "name": "All burgers in two rows"
+  },
+  {
+   "id": "combos.family",
+   "page": "Combos",
+   "name": "The packaging family"
+  },
+  {
+   "id": "kids.toys",
+   "page": "Kids",
+   "name": "The toys"
+  },
+  {
+   "id": "play.how",
+   "page": "Play & Save",
+   "name": "How the game works"
+  },
+  {
+   "id": "contact.write",
+   "page": "Contact",
+   "name": "Message form"
+  }
+ ]
+}

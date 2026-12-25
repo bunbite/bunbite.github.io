@@ -1,0 +1,121 @@
+{
+ "line_center": {
+  "src": "line_center.webp",
+  "w": 860,
+  "h": 827,
+  "ax": 0.5007,
+  "ay": 0.4029,
+  "ppu": 284.2,
+  "tall": 2.095
+ },
+ "line_next": {
+  "src": "line_next.webp",
+  "w": 340,
+  "h": 281,
+  "ax": 0.5294,
+  "ay": 0.4372,
+  "ppu": 107.242,
+  "tall": 2.07
+ },
+ "line_prev": {
+  "src": "line_prev.webp",
+  "w": 340,
+  "h": 273,
+  "ax": 0.4728,
+  "ay": 0.4336,
+  "ppu": 106.966,
+  "tall": 1.88
+ },
+ "plate_classic": {
+  "src": "plate_classic.webp",
+  "w": 900,
+  "h": 719,
+  "ax": 0.4884,
+  "ay": 0.4775,
+  "ppu": 206.728
+ },
+ "hero_bun": {
+  "src": "hero_bun.webp",
+  "w": 900,
+  "h": 566,
+  "ax": 0.4997,
+  "ay": 0.3425,
+  "ppu": 272.51
+ },
+ "login_desk": {
+  "src": "login_desk.webp",
+  "w": 1100,
+  "h": 1215
+ },
+ "signup_desk": {
+  "src": "signup_desk.webp",
+  "w": 1100,
+  "h": 1215
+ },
+ "contact_desk": {
+  "src": "contact_desk.webp",
+  "w": 1100,
+  "h": 845
+ },
+ "play_desk": {
+  "src": "play_desk.webp",
+  "w": 470,
+  "h": 588,
+  "ax": 0.5128,
+  "ay": 0.8599,
+  "ppu": 297.631
+ },
+ "track_desk": {
+  "src": "track_desk.webp",
+  "w": 1100,
+  "h": 984
+ },
+ "combos_desk": {
+  "src": "combos_desk.webp",
+  "w": 1100,
+  "h": 1395
+ },
+ "kids_desk": {
+  "src": "kids_desk.webp",
+  "w": 1100,
+  "h": 1409
+ },
+ "login_phone": {
+  "src": "login_phone.webp",
+  "w": 612,
+  "h": 679
+ },
+ "signup_phone": {
+  "src": "signup_phone.webp",
+  "w": 612,
+  "h": 679
+ },
+ "contact_phone": {
+  "src": "contact_phone.webp",
+  "w": 682,
+  "h": 1033
+ },
+ "play_phone": {
+  "src": "play_phone.webp",
+  "w": 221,
+  "h": 275,
+  "ax": 0.4932,
+  "ay": 0.8542,
+  "ppu": 141.886
+ },
+ "track_phone": {
+  "src": "track_phone.webp",
+  "w": 682,
+  "h": 856
+ },
+ "combos_phone": {
+  "src": "combos_phone.webp",
+  "w": 682,
+  "h": 620
+ },
+ "kids_phone": {
+  "src": "kids_phone.webp",
+  "w": 682,
+  "h": 679
+ }
+}

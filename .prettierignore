@@ -1,0 +1,7 @@
+src/data/icons.js
+src/data/texts.json
+src/data/snapshots.json
+src/engine/vendor
+public
+out
+.next

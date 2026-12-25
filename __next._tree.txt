@@ -1,9 +1,0 @@
-:HL["/_next/static/chunks/19bnkvhxi8j-2.css","style"]
-:HL["/_next/static/chunks/1z_mbvpkjhpd5.css","style"]
-:HL["/assets/fonts/league-gothic-latin-400-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-:HL["/assets/fonts/bowlby-one-sc-latin-400-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-:HL["/assets/fonts/oswald-latin-wght-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-:HL["/assets/fonts/space-mono-latin-400-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-2:[["children",{"s":"__PAGE__","h":128}]]
-1:[["children",{"s":"(site)","h":48,"c":"$Q2"}]]
-0:{"b":"T5wpbC5dELVLp5NAZXkzI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

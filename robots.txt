@@ -1,7 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow: /admin
-Disallow: /rider
-Disallow: /api/
-
-Sitemap: https://bunbite.github.io/sitemap.xml
